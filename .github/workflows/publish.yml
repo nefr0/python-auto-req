@@ -76,9 +76,9 @@ jobs:
   # One-time setup on PyPI:
   #   1. Go to https://pypi.org/manage/account/publishing/
   #   2. Add a new "pending publisher":
-  #        PyPI project name : req-scanner
-  #        GitHub owner      : <your-github-username-or-org>
-  #        Repository name   : req-scanner
+  #        PyPI project name : python-auto-req
+  #        GitHub owner      : Amit-Roy
+  #        Repository name   : python-auto-req
   #        Workflow filename : publish.yml
   #        Environment name  : pypi   (must match the environment: below)
   # -------------------------------------------------------------------------
