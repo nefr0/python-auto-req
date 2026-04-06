@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "python-auto-req"
+version = "0.1.0"
+description = "Scan project source files and populate requirements.txt – with PyPI search and interactive resolution."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Amit Roy", email = "a.roy.0593@gmail.com" }]
+requires-python = ">=3.10"
+keywords = ["requirements", "dependencies", "pypi", "scanner"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Utilities",
+]
+# No runtime dependencies – only stdlib is used.
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest", "build", "hatchling", "twine"]
+
+[project.urls]
+Homepage = "https://github.com/Amit-Roy/python-auto-req"
+Repository = "https://github.com/Amit-Roy/python-auto-req"
+Issues = "https://github.com/Amit-Roy/python-auto-req/issues"
+
+[project.scripts]
+auto-req = "auto_req.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/auto_req"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
