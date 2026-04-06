@@ -24,6 +24,8 @@ jobs:
   bump:
     name: "Bump ${{ inputs.bump }} version"
     runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.ver.outputs.tag }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -68,6 +70,7 @@ jobs:
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
               out.write(f"old={current}\n")
               out.write(f"new={new}\n")
+              out.write(f"tag=v{new}\n")
           EOF
         env:
           BUMP: ${{ inputs.bump }}
@@ -81,3 +84,13 @@ jobs:
           git tag "v${{ steps.ver.outputs.new }}"
           git push
           git push --tags
+
+  publish:
+    name: "Publish to PyPI"
+    needs: bump
+    uses: ./.github/workflows/publish.yml
+    with:
+      tag: ${{ needs.bump.outputs.tag }}
+    permissions:
+      contents: read
+      id-token: write
