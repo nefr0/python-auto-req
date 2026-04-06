@@ -59,7 +59,7 @@ jobs:
         # the version declared in pyproject.toml.
         run: |
           TAG="${GITHUB_REF_NAME#v}"          # strip leading 'v'
-          PKG=$(python -c "import importlib.metadata; print(importlib.metadata.version('python-auto-req'))")
+          PKG=$(python -c "import tomllib; f=open('pyproject.toml','rb'); print(tomllib.load(f)['project']['version'])")
           echo "Tag version : $TAG"
           echo "Package version: $PKG"
           [ "$TAG" = "$PKG" ] || { echo "Version mismatch!"; exit 1; }
