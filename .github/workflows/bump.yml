@@ -1,8 +1,13 @@
 name: Bump Version
 
 # Trigger manually from the GitHub Actions UI.
-# After this workflow completes it pushes a version tag, which
-# automatically triggers publish.yml to build and publish to PyPI.
+# Pushes a version-bump commit and a tag using RELEASE_TOKEN (a PAT).
+# A PAT-triggered tag push fires publish.yml via its push:tags event.
+# GITHUB_TOKEN pushes do not trigger other workflows — that is why a PAT is needed.
+#
+# One-time setup:
+#   Create a GitHub fine-grained PAT with "Contents: Read and write" on this repo.
+#   Add it as repository secret RELEASE_TOKEN  (Settings -> Secrets -> Actions).
 on:
   workflow_dispatch:
     inputs:
@@ -24,13 +29,11 @@ jobs:
   bump:
     name: "Bump ${{ inputs.bump }} version"
     runs-on: ubuntu-latest
-    outputs:
-      tag: ${{ steps.ver.outputs.tag }}
     steps:
       - uses: actions/checkout@v6
         with:
-          # Use the built-in token – push is allowed because contents: write is set.
-          token: ${{ secrets.GITHUB_TOKEN }}
+          # PAT so the tag push triggers publish.yml (GITHUB_TOKEN pushes do not).
+          token: ${{ secrets.RELEASE_TOKEN }}
 
       - uses: actions/setup-python@v6
         with:
@@ -70,7 +73,6 @@ jobs:
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
               out.write(f"old={current}\n")
               out.write(f"new={new}\n")
-              out.write(f"tag=v{new}\n")
           EOF
         env:
           BUMP: ${{ inputs.bump }}
@@ -84,13 +86,3 @@ jobs:
           git tag "v${{ steps.ver.outputs.new }}"
           git push
           git push --tags
-
-  publish:
-    name: "Publish to PyPI"
-    needs: bump
-    uses: ./.github/workflows/publish.yml
-    with:
-      tag: ${{ needs.bump.outputs.tag }}
-    permissions:
-      contents: read
-      id-token: write

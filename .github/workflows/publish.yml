@@ -1,17 +1,10 @@
 name: Publish to PyPI
 
 # Triggers when you push a version tag:  git tag v0.1.0 && git push --tags
-# Also callable from bump.yml via workflow_call.
 on:
   push:
     tags:
       - "v*.*.*"
-  workflow_call:
-    inputs:
-      tag:
-        description: "Tag to publish (e.g. v0.1.1)"
-        required: true
-        type: string
 
 # Required for PyPI Trusted Publishing (OIDC) – no API token needed.
 permissions:
@@ -27,8 +20,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-        with:
-          ref: ${{ inputs.tag || github.ref }}
 
       - uses: actions/setup-python@v6
         with:
@@ -52,8 +43,6 @@ jobs:
     needs: test
     steps:
       - uses: actions/checkout@v6
-        with:
-          ref: ${{ inputs.tag || github.ref }}
 
       - uses: actions/setup-python@v6
         with:
@@ -69,8 +58,7 @@ jobs:
         # Exits non-zero (fails the build) if the git tag doesn't match
         # the version declared in pyproject.toml.
         run: |
-          TAG="${{ inputs.tag || github.ref_name }}"
-          TAG="${TAG#v}"                       # strip leading 'v'
+          TAG="${GITHUB_REF_NAME#v}"          # strip leading 'v'
           PKG=$(python -c "import tomllib; f=open('pyproject.toml','rb'); print(tomllib.load(f)['project']['version'])")
           echo "Tag version : $TAG"
           echo "Package version: $PKG"
