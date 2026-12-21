@@ -7,14 +7,14 @@ name = "python-auto-req"
 version = "0.4.0"
 description = "Scan project source files and populate requirements.txt – with PyPI search and interactive resolution."
 readme = "README.md"
-license = { text = "MIT" }
+license = "LicenseRef-MITNC-1.0"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
 keywords = ["requirements", "dependencies", "pypi", "scanner"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Environment :: Console",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
